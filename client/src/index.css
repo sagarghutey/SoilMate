@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(80, 20%, 98%);
+  --foreground: hsl(160, 30%, 15%);
+  --card: hsl(80, 30%, 96%);
+  --card-foreground: hsl(160, 25%, 20%);
+  --popover: hsl(80, 30%, 96%);
+  --popover-foreground: hsl(160, 25%, 20%);
+  --primary: hsl(142, 76%, 36%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(120, 25%, 88%);
+  --secondary-foreground: hsl(160, 30%, 25%);
+  --muted: hsl(120, 30%, 92%);
+  --muted-foreground: hsl(160, 20%, 50%);
+  --accent: hsl(149, 76%, 38%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(120, 20%, 85%);
+  --input: hsl(120, 20%, 88%);
+  --ring: hsl(142, 76%, 36%);
+  --chart-1: hsl(142, 76%, 36%);
+  --chart-2: hsl(159, 100%, 36%);
+  --chart-3: hsl(42, 92%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(80, 30%, 96%);
+  --sidebar-foreground: hsl(160, 25%, 20%);
+  --sidebar-primary: hsl(142, 76%, 36%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(149, 76%, 38%);
+  --sidebar-accent-foreground: hsl(0, 0%, 100%);
+  --sidebar-border: hsl(120, 20%, 85%);
+  --sidebar-ring: hsl(142, 76%, 36%);
+  --font-sans: Inter, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 12px;
+}
+
+.dark {
+  --background: hsl(160, 30%, 8%);
+  --foreground: hsl(80, 30%, 92%);
+  --card: hsl(160, 25%, 12%);
+  --card-foreground: hsl(80, 25%, 90%);
+  --popover: hsl(160, 25%, 12%);
+  --popover-foreground: hsl(80, 25%, 90%);
+  --primary: hsl(142, 70%, 45%);
+  --primary-foreground: hsl(160, 30%, 8%);
+  --secondary: hsl(160, 15%, 18%);
+  --secondary-foreground: hsl(80, 25%, 85%);
+  --muted: hsl(160, 15%, 15%);
+  --muted-foreground: hsl(80, 15%, 65%);
+  --accent: hsl(149, 70%, 42%);
+  --accent-foreground: hsl(160, 30%, 8%);
+  --destructive: hsl(0, 75%, 55%);
+  --destructive-foreground: hsl(80, 30%, 92%);
+  --border: hsl(160, 15%, 20%);
+  --input: hsl(160, 15%, 18%);
+  --ring: hsl(142, 70%, 45%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Mascot Animation */
+.mascot-bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.mascot-wink {
+  animation: wink 3s ease-in-out infinite;
+}
+
+@keyframes wink {
+  0%, 90%, 100% { transform: scaleX(1); }
+  95% { transform: scaleX(0.8); }
+}
+
+/* Progress Circle Animation */
+.progress-circle {
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  animation: progress 2s ease-out forwards;
+}
+
+@keyframes progress {
+  to {
+    stroke-dashoffset: calc(283 - (283 * var(--progress)) / 100);
+  }
+}
+
+/* Floating Elements */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Camera Viewfinder Effect */
+.viewfinder {
+  position: relative;
+  overflow: hidden;
+}
+
+.viewfinder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 3px solid hsl(var(--primary));
+  border-radius: 12px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.viewfinder::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  border: 2px solid hsl(var(--primary));
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Badge Glow Effect */
+.badge-glow {
+  box-shadow: 0 0 20px hsl(var(--accent) / 0.5);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px hsl(var(--accent) / 0.5); }
+  to { box-shadow: 0 0 30px hsl(var(--accent) / 0.8); }
+}
+
+/* Loading spinner */
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Pulse animation for interactive elements */
+.pulse-slow {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
